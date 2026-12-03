@@ -6,10 +6,12 @@
 # sécurité ne sont pas concernées et restent immédiates.
 version: 2
 updates:
-  # requirements.txt (bornes) et requirements-lock.in -> requirements-lock.txt,
-  # recompilé par pip-compile avec ses empreintes
+  # requirements-lock.in -> requirements-lock.txt, recompilé par pip-compile
+  # avec ses empreintes. increase-if-necessary : les bornes ne bougent que si
+  # une nouvelle version en sort ; sinon seul le lock est mis à jour.
   - package-ecosystem: pip
     directory: /
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     cooldown:
