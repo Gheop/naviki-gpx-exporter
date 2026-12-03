@@ -1,3 +1,7 @@
 # Entrée de pip-compile pour requirements-lock.txt, le lock de l'image Docker
-# (Linux, Python 3.15). Dependabot régénère le lock à partir de ce fichier.
--r requirements.txt
+# (Linux, Python 3.15). Mêmes bornes que requirements.txt, recopiées plutôt
+# qu'incluses : Dependabot ne suit pas un « -r » et ne recompilerait pas le
+# lock. tests/test_requirements.py vérifie que les deux fichiers concordent.
+selenium>=4.10,<5
+# 2.32.4 corrige CVE-2024-47081 (fuite d'identifiants .netrc)
+requests>=2.32.4,<3

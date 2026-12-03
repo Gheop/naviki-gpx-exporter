@@ -1,5 +1,6 @@
 # Dépendances directes, bornées. L'image Docker installe requirements-lock.txt,
-# généré depuis requirements-lock.in par pip-compile (Dependabot le maintient).
+# généré depuis requirements-lock.in par pip-compile. Toute borne modifiée ici
+# doit l'être aussi dans requirements-lock.in.
 selenium>=4.10,<5
 # 2.32.4 corrige CVE-2024-47081 (fuite d'identifiants .netrc)
 requests>=2.32.4,<3
