@@ -56,28 +56,22 @@ jobs:
         pre-commit run --all-files --show-diff-on-failure
 
   test:
-    name: Unit Tests
+    name: Unit Tests (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
-        # Toutes les versions sur Linux ; la plus ancienne et la plus
-        # récente seulement sur Windows et macOS
-        exclude:
-          - os: windows-latest
-            python-version: '3.12'
-          - os: windows-latest
-            python-version: '3.13'
-          - os: windows-latest
-            python-version: '3.14'
-          - os: macos-latest
-            python-version: '3.12'
-          - os: macos-latest
-            python-version: '3.13'
-          - os: macos-latest
-            python-version: '3.14'
+        # 3.15 sur chaque OS : les écarts entre systèmes. 3.11, la plus
+        # ancienne promise par le README, sur Linux seulement : les écarts
+        # entre versions.
+        python-version: ['3.15']
+        # macOS sur les PR et les tags seulement : GitHub manque de runners
+        # macOS arm64 et annule le job après 15 min d'attente, ce qui
+        # bloquait la publication de l'image après chaque fusion sur main
+        os: ${{ fromJSON((github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/')) && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
+        include:
+          - os: ubuntu-latest
+            python-version: '3.11'
     
     steps:
     - uses: actions/checkout@v7
